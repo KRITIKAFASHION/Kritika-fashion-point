@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17100b">
+<title>Kritika Fashion Point Jodhpur</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #faf7f0;
+  color: #241a12;
+}
+
+header {
+  background: #17100b;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+.logo {
+  color: #d8b45c;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.tagline {
+  color: #e8d9b9;
+  margin-top: 9px;
+  font-size: 13px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#21150d,#59401d,#17100b);
+  color: white;
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.hero h1 {
+  color: #e8c875;
+  font-family: Georgia,serif;
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #f4e9d4;
+  line-height: 1.7;
+}
+
+.hero a {
+  display: inline-block;
+  background: #d5ad55;
+  color: #20160c;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.section {
+  padding: 25px 12px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 23px;
+  color: #8b672c;
+  margin-bottom: 20px;
+}
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.categories button {
+  white-space: nowrap;
+  border: 1px solid #c6a45c;
+  background: white;
+  padding: 11px 17px;
+  border-radius: 25px;
+  color: #60451e;
+  font-size: 14px;
+}
+
+.categories button.active {
+  background: #d5ad55;
+  color: #21150d;
+}
+
+.note {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin: 10px 0 18px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.product {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 9px #00000012;
+}
+
+.product-photo {
+  min-height: 155px;
+  background: linear-gradient(145deg,#f1e5ce,#fffaf0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+}
+
+.product-info {
+  padding: 11px 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.product-info strong {
+  color: #241a12;
+}
+
+.whatsapp {
+  display: block;
+  text-align: center;
+  padding: 12px 5px;
+  color: white;
+  background: #20c96b;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+footer {
+  background: #17100b;
+  color: #e5c778;
+  text-align: center;
+  padding: 25px 10px;
+  margin-top: 30px;
+}
+
+footer p {
+  font-size: 12px;
+  color: #eee0c7;
+  margin-top: 8px;
+}
+
+@media (min-width:700px) {
+  .products {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+  .section {
+    max-width: 1100px;
+    margin: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KRITIKA</div>
+  <div class="tagline">FASHION POINT JODHPUR</div>
+</header>
+
+<section class="hero">
+  <h1>Luxury Jewellery Collection</h1>
+  <p>आपके लिए शानदार और खूबसूरत ज्वेलरी कलेक्शन</p>
+  <p>हर डिजाइन में खास अंदाज</p>
+  <a href="#collection">कलेक्शन देखें ↓</a>
+</section>
+
+<section class="section" id="collection">
+  <h2 class="section-title">हमारा ज्वेलरी कलेक्शन</h2>
+
+  <div class="categories">
+    <button class="active" onclick="filterItems('all',this)">सभी डिजाइन</button>
+    <button onclick="filterItems('chain',this)">चेन</button>
+    <button onclick="filterItems('ring',this)">रिंग</button>
+    <button onclick="filterItems('earring',this)">ईयररिंग</button>
+    <button onclick="filterItems('bracelet',this)">ब्रेसलेट</button>
+    <button onclick="filterItems('gents',this)">जेंट्स</button>
+  </div>
+
+  <p class="note">अपनी पसंद का डिजाइन चुनें और WhatsApp पर पूछें।</p>
+
+  <div class="products" id="products"></div>
+</section>
+
+<footer>
+  <h3>KRITIKA FASHION POINT</h3>
+  <p>JODHPUR • RAJASTHAN</p>
+  <p>Premium Imitation Jewellery Collection</p>
+</footer>
+
+<script>
+const products = [
+  {name:"चेन डिजाइन",code:"CH01",category:"chain",icon:"📿"},
+  {name:"गोल्ड चेन",code:"CH02",category:"chain",icon:"📿"},
+  {name:"रिंग डिजाइन",code:"RG01",category:"ring",icon:"💍"},
+  {name:"प्रीमियम रिंग",code:"RG02",category:"ring",icon:"💍"},
+  {name:"ईयररिंग",code:"ER01",category:"earring",icon:"✨"},
+  {name:"झुमकी",code:"ER02",category:"earring",icon:"✨"},
+  {name:"ब्रेसलेट",code:"BR01",category:"bracelet",icon:"📿"},
+  {name:"जेंट्स चेन",code:"GN01",category:"gents",icon:"📿"}
+];
+
+const whatsappNumber = "91XXXXXXXXXX";
+
+function showProducts(category) {
+  const box = document.getElementById("products");
+  box.innerHTML = "";
+
+  const filtered = products.filter(item =>
+    category === "all" || item.category === category
+  );
+
+  filtered.forEach(item => {
+    const message = encodeURIComponent(
+      "नमस्ते, मुझे यह डिजाइन चाहिए: " +
+      item.name + " - कोड " + item.code
+    );
+
+    box.innerHTML += `
+      <div class="product">
+        <div class="product-photo">${item.icon}</div>
+        <div class="product-info">
+          <span>${item.name}</span>
+          <strong>${item.code}</strong>
+        </div>
+        <a class="whatsapp"
+          href="https://wa.me/${whatsappNumber}?text=${message}"
+          target="_blank">
+          WhatsApp पर पूछें
+        </a>
+      </div>
+    `;
+  });
+}
+
+function filterItems(category,button) {
+  document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+  showProducts(category);
+}
+
+showProducts("all");
+</script>
+
+</body>
+</html>
